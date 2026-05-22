@@ -1,0 +1,759 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ফ্লিট ম্যানেজমেন্ট | HINO · ISUZU · FOSU · MAZDA | চার্ট সহ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(15, 25, 45, 1) 0%, rgba(5, 12, 24, 1) 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            padding-bottom: 100px;
+            color: #f0f3fa;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F1C40F;
+            border-radius: 10px;
+        }
+
+        .glass-card {
+            background: rgba(18, 25, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .btn-modern {
+            border: none;
+            padding: 12px 24px;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(4px);
+            color: #f0f3fa;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #F1C40F 0%, #E67E22 100%);
+            border: none;
+            color: #0a0f1c;
+            font-weight: 700;
+            box-shadow: 0 6px 14px rgba(241,196,15,0.25);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(105deg, #E67E22, #F1C40F);
+            box-shadow: 0 8px 20px rgba(241,196,15,0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-fleet {
+            background: linear-gradient(105deg, #8E44AD, #3498DB);
+            border: none;
+            color: white;
+        }
+        .btn-fleet:hover {
+            background: linear-gradient(105deg, #9B59B6, #5DADE2);
+        }
+
+        input, select, textarea {
+            background: rgba(10, 18, 30, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 15px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #F1C40F;
+            box-shadow: 0 0 0 3px rgba(241,196,15,0.2);
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #b9c7dd;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(4px);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .trip-item, .repair-item {
+            transition: all 0.2s;
+        }
+        .trip-item:hover, .repair-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: scale(1.01);
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeSlideUp 0.25s ease-out;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 3px solid #F1C40F;
+            padding-left: 12px;
+        }
+
+        /* চার্ট স্টাইল */
+        .chart-bar-container {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .chart-item {
+            margin-bottom: 14px;
+        }
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .bar-bg {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            height: 30px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            transition: width 0.4s ease;
+        }
+        .income-bar {
+            background: linear-gradient(90deg, #2ECC71, #27AE60);
+        }
+        .expense-bar {
+            background: linear-gradient(90deg, #FF6B6B, #e74c3c);
+        }
+
+        @media (max-width: 550px) {
+            .glass-card {
+                border-radius: 24px;
+            }
+            .btn-modern {
+                padding: 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+<script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    const CARS = [
+        { id: 1, name: "HINO", fullName: "HINO TRUCK", color: "#FF6B35", gradient: "linear-gradient(135deg, #FF6B35, #F43F00)", icon: "🚛" },
+        { id: 2, name: "ISUZU", fullName: "ISUZU ELF", color: "#4ECDC4", gradient: "linear-gradient(135deg, #4ECDC4, #2C9C94)", icon: "🚚" },
+        { id: 3, name: "FOSU", fullName: "FOSU CARGO", color: "#45B7D1", gradient: "linear-gradient(135deg, #45B7D1, #2D7F94)", icon: "🚐" },
+        { id: 4, name: "MAZDA", fullName: "MAZDA TITAN", color: "#F1C40F", gradient: "linear-gradient(135deg, #F1C40F, #E67E22)", icon: "🚗" }
+    ];
+
+    const TRIP_EXPENSE_CATS = [
+        { id: "driver", label: "ড্রাইভার", icon: "👨‍✈️", color: "#F1C40F" },
+        { id: "fuel", label: "জ্বালানি", icon: "⛽", color: "#FF6B35" },
+        { id: "police", label: "পুলিশ/জরিমানা", icon: "👮", color: "#FF6B6B" },
+        { id: "toll", label: "টোল/পার্কিং", icon: "🅿️", color: "#96CEB4" }
+    ];
+
+    const REPAIR_CATS = [
+        { id: "hydraulic", label: "হাইড্রোলিক", icon: "🔧", color: "#E67E22" },
+        { id: "engine", label: "ইঞ্জিন কাজ", icon: "⚙️", color: "#3498DB" },
+        { id: "wheel", label: "চাকা/টায়ার", icon: "🛞", color: "#2ECC71" },
+        { id: "mobile_oil", label: "মবিল/তেল", icon: "🛢️", color: "#1ABC9C" },
+        { id: "other_repair", label: "অন্যান্য মেরামত", icon: "🔩", color: "#DDA0DD" }
+    ];
+
+    const MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    const formatBDT = (n) => "৳" + Number(n).toLocaleString("bn-BD");
+
+    const Modal = ({ children, onClose }) => (
+        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", backdropFilter: "blur(12px)", zIndex: 300, display: "flex", alignItems: "flex-end", justifyContent: "center" }} onClick={(e) => e.target === e.currentTarget && onClose()}>
+            <div className="animate-in" style={{ background: "linear-gradient(145deg, #121c2c, #0a0f1a)", borderRadius: "32px 32px 0 0", padding: "28px 20px 32px", width: "100%", maxWidth: 500, maxHeight: "85vh", overflowY: "auto", borderTop: "1px solid rgba(241,196,15,0.3)" }}>
+                {children}
+            </div>
+        </div>
+    );
+
+    // চার্ট কম্পোনেন্ট (বার চার্ট)
+    const CategoryChart = ({ title, data, total, type }) => {
+        if (!data || data.length === 0) return null;
+        const maxValue = Math.max(...data.map(d => d.amount), 1);
+        return (
+            <div className="chart-bar-container">
+                <h4 style={{ marginBottom: 12, fontSize: 16 }}>{title}</h4>
+                {data.map(item => {
+                    const percent = (item.amount / maxValue * 100).toFixed(1);
+                    return (
+                        <div key={item.id} className="chart-item">
+                            <div className="chart-label">
+                                <span>{item.icon} {item.label}</span>
+                                <span style={{ fontWeight: 600, color: item.color }}>{formatBDT(item.amount)}</span>
+                            </div>
+                            <div className="bar-bg">
+                                <div className="bar-fill" style={{ width: `${percent}%`, background: item.color }}>
+                                    {percent}%
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })}
+                <div className="chart-label" style={{ marginTop: 8, borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 8 }}>
+                    <span>📊 মোট {type === 'income' ? 'আয়' : 'খরচ'}</span>
+                    <span style={{ fontWeight: 'bold' }}>{formatBDT(total)}</span>
+                </div>
+            </div>
+        );
+    };
+
+    const App = () => {
+        const today = new Date();
+        const [selectedView, setSelectedView] = useState(1); // 1,2,3,4 for cars, 0 for fleet
+        const [month, setMonth] = useState(today.getMonth());
+        const [year, setYear] = useState(today.getFullYear());
+        
+        const [trips, setTrips] = useState([]);
+        const [repairs, setRepairs] = useState([]);
+        
+        const [showTripModal, setShowTripModal] = useState(false);
+        const [showRepairModal, setShowRepairModal] = useState(false);
+        const [editingTrip, setEditingTrip] = useState(null);
+        const [editingRepair, setEditingRepair] = useState(null);
+        
+        const emptyTripExpenses = {};
+        TRIP_EXPENSE_CATS.forEach(cat => emptyTripExpenses[cat.id] = "");
+        const [tripForm, setTripForm] = useState({
+            carId: 1,
+            date: today.toISOString().slice(0,10),
+            income: "",
+            note: "",
+            expenses: { ...emptyTripExpenses }
+        });
+        
+        const [repairForm, setRepairForm] = useState({
+            carId: 1,
+            date: today.toISOString().slice(0,10),
+            category: "hydraulic",
+            amount: "",
+            note: ""
+        });
+        
+        const [toast, setToast] = useState(null);
+
+        useEffect(() => {
+            const savedTrips = localStorage.getItem("fleet_trips_v2");
+            const savedRepairs = localStorage.getItem("fleet_repairs_v2");
+            if (savedTrips) try { setTrips(JSON.parse(savedTrips)); } catch(e) {}
+            if (savedRepairs) try { setRepairs(JSON.parse(savedRepairs)); } catch(e) {}
+        }, []);
+
+        useEffect(() => {
+            localStorage.setItem("fleet_trips_v2", JSON.stringify(trips));
+            localStorage.setItem("fleet_repairs_v2", JSON.stringify(repairs));
+        }, [trips, repairs]);
+
+        const showToastMsg = (msg, isError = false) => {
+            setToast({ msg, isError });
+            setTimeout(() => setToast(null), 2200);
+        };
+
+        // ফিল্টার
+        const filteredTrips = useMemo(() => {
+            return trips.filter(t => {
+                const d = new Date(t.date);
+                const monthMatch = d.getMonth() === month && d.getFullYear() === year;
+                if (!monthMatch) return false;
+                if (selectedView === 0) return true;
+                return t.carId === selectedView;
+            });
+        }, [trips, selectedView, month, year]);
+
+        const filteredRepairs = useMemo(() => {
+            return repairs.filter(r => {
+                const d = new Date(r.date);
+                const monthMatch = d.getMonth() === month && d.getFullYear() === year;
+                if (!monthMatch) return false;
+                if (selectedView === 0) return true;
+                return r.carId === selectedView;
+            });
+        }, [repairs, selectedView, month, year]);
+
+        const totalIncome = filteredTrips.reduce((s, t) => s + (Number(t.income) || 0), 0);
+        const totalTripExpense = filteredTrips.reduce((s, t) => s + Object.values(t.expenses || {}).reduce((a,b) => a + (Number(b)||0), 0), 0);
+        const totalRepairExpense = filteredRepairs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const totalExpense = totalTripExpense + totalRepairExpense;
+        const netProfit = totalIncome - totalExpense;
+
+        // ক্যাটাগরি ভিত্তিক খরচ (চার্টের জন্য ডাটা)
+        const expenseChartData = [];
+        const tempExpense = {};
+        [...TRIP_EXPENSE_CATS, ...REPAIR_CATS].forEach(cat => tempExpense[cat.id] = 0);
+        filteredTrips.forEach(trip => {
+            Object.entries(trip.expenses || {}).forEach(([catId, amt]) => {
+                if (tempExpense[catId] !== undefined) tempExpense[catId] += Number(amt) || 0;
+            });
+        });
+        filteredRepairs.forEach(rep => {
+            if (tempExpense[rep.category] !== undefined) tempExpense[rep.category] += Number(rep.amount) || 0;
+        });
+        [...TRIP_EXPENSE_CATS, ...REPAIR_CATS].forEach(cat => {
+            if (tempExpense[cat.id] > 0) {
+                expenseChartData.push({
+                    id: cat.id,
+                    label: cat.label,
+                    icon: cat.icon,
+                    color: cat.color,
+                    amount: tempExpense[cat.id]
+                });
+            }
+        });
+        // আয়ের চার্টের জন্য (আয় একটাই ক্যাটাগরি, কিন্তু আমরা শুধু মোট আয় দেখাব)
+        const incomeChartData = totalIncome > 0 ? [{ id: 'income', label: 'মোট আয়', icon: '💰', color: '#2ECC71', amount: totalIncome }] : [];
+
+        // ট্রিপ ফাংশন
+        const openAddTrip = () => {
+            setEditingTrip(null);
+            setTripForm({
+                carId: selectedView > 0 ? selectedView : 1,
+                date: today.toISOString().slice(0,10),
+                income: "",
+                note: "",
+                expenses: { ...emptyTripExpenses }
+            });
+            setShowTripModal(true);
+        };
+
+        const editTrip = (trip) => {
+            setEditingTrip(trip);
+            setTripForm({
+                carId: trip.carId,
+                date: trip.date,
+                income: trip.income,
+                note: trip.note || "",
+                expenses: { ...emptyTripExpenses, ...trip.expenses }
+            });
+            setShowTripModal(true);
+        };
+
+        const deleteTrip = (id) => {
+            if (confirm("ট্রিপটি মুছবেন?")) {
+                setTrips(prev => prev.filter(t => t.id !== id));
+                showToastMsg("🗑️ ট্রিপ মুছে ফেলা হয়েছে");
+            }
+        };
+
+        const handleTripSave = () => {
+            const inc = Number(tripForm.income);
+            if (isNaN(inc) || inc <= 0) {
+                showToastMsg("আয় সঠিক লিখুন", true);
+                return;
+            }
+            const expenses = {};
+            TRIP_EXPENSE_CATS.forEach(cat => {
+                const val = Number(tripForm.expenses[cat.id]);
+                expenses[cat.id] = isNaN(val) ? 0 : val;
+            });
+            const newTrip = {
+                id: editingTrip ? editingTrip.id : Date.now(),
+                carId: tripForm.carId,
+                date: tripForm.date,
+                income: inc,
+                note: tripForm.note,
+                expenses
+            };
+            if (editingTrip) {
+                setTrips(prev => prev.map(t => t.id === editingTrip.id ? newTrip : t));
+                showToastMsg("✏️ ট্রিপ আপডেট হয়েছে");
+            } else {
+                setTrips(prev => [...prev, newTrip]);
+                showToastMsg("✅ নতুন ট্রিপ যুক্ত হয়েছে");
+            }
+            setShowTripModal(false);
+        };
+
+        // মেরামত ফাংশন
+        const openAddRepair = () => {
+            setEditingRepair(null);
+            setRepairForm({
+                carId: selectedView > 0 ? selectedView : 1,
+                date: today.toISOString().slice(0,10),
+                category: "hydraulic",
+                amount: "",
+                note: ""
+            });
+            setShowRepairModal(true);
+        };
+
+        const editRepair = (rep) => {
+            setEditingRepair(rep);
+            setRepairForm({
+                carId: rep.carId,
+                date: rep.date,
+                category: rep.category,
+                amount: rep.amount,
+                note: rep.note || ""
+            });
+            setShowRepairModal(true);
+        };
+
+        const deleteRepair = (id) => {
+            if (confirm("খরচটি মুছবেন?")) {
+                setRepairs(prev => prev.filter(r => r.id !== id));
+                showToastMsg("🔧 খরচ মুছে ফেলা হয়েছে");
+            }
+        };
+
+        const handleRepairSave = () => {
+            const amt = Number(repairForm.amount);
+            if (isNaN(amt) || amt <= 0) {
+                showToastMsg("সঠিক পরিমাণ লিখুন", true);
+                return;
+            }
+            const newRepair = {
+                id: editingRepair ? editingRepair.id : Date.now(),
+                carId: repairForm.carId,
+                date: repairForm.date,
+                category: repairForm.category,
+                amount: amt,
+                note: repairForm.note
+            };
+            if (editingRepair) {
+                setRepairs(prev => prev.map(r => r.id === editingRepair.id ? newRepair : r));
+                showToastMsg("✏️ খরচ আপডেট হয়েছে");
+            } else {
+                setRepairs(prev => [...prev, newRepair]);
+                showToastMsg("✅ নতুন খরচ যুক্ত হয়েছে");
+            }
+            setShowRepairModal(false);
+        };
+
+        // প্রিন্ট রিপোর্ট (চার্ট ছাড়া প্রিন্ট, তবে চাইলে যোগ করা যেতে পারে)
+        const printReport = () => {
+            const win = window.open('', '_blank');
+            const monthName = MONTHS[month];
+            const viewTitle = selectedView === 0 ? "সব গাড়ি (ফ্লিট)" : CARS.find(c => c.id === selectedView).name;
+            
+            const tripRows = filteredTrips.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(t => {
+                const car = CARS.find(c => c.id === t.carId);
+                const expTotal = Object.values(t.expenses).reduce((s,v)=>s+(Number(v)||0),0);
+                const profit = t.income - expTotal;
+                return `<tr><td>${car ? car.icon : ''} ${car ? car.name : t.carId}</td><td>${new Date(t.date).toLocaleDateString("bn-BD")}</td><td>${formatBDT(t.income)}</td><td>${formatBDT(expTotal)}</td><td style="color:${profit>=0?'#2ECC71':'#FF6B6B'}">${profit>=0?'+':''}${formatBDT(profit)}</td><td>${t.note || '—'}</td></tr>`;
+            }).join('');
+            
+            const repairRows = filteredRepairs.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(r => {
+                const car = CARS.find(c => c.id === r.carId);
+                const cat = REPAIR_CATS.find(c=>c.id===r.category) || { label: r.category, icon: "🔧" };
+                return `<tr><td>${car ? car.icon : ''} ${car ? car.name : r.carId}</td><td>${new Date(r.date).toLocaleDateString("bn-BD")}</td><td>${cat.icon} ${cat.label}</td><td>${formatBDT(r.amount)}</td><td>${r.note || '—'}</td></tr>`;
+            }).join('');
+            
+            const expenseRows = expenseChartData.map(cat => `<div style="display:flex; justify-content:space-between;"><span>${cat.icon} ${cat.label}</span><span>${formatBDT(cat.amount)}</span></div>`).join('');
+            
+            win.document.write(`
+                <!DOCTYPE html>
+                <html><head><meta charset="UTF-8"><title>${viewTitle} · ${monthName} ${year}</title>
+                <style>body{font-family:sans-serif;padding:24px} .summary{display:flex;gap:16px;margin:20px 0} .card{background:#f4f4f4;padding:12px;border-radius:16px;flex:1;text-align:center} table{width:100%;border-collapse:collapse} th,td{padding:8px;border-bottom:1px solid #ddd} th{background:#eee} .print-btn{padding:8px 16px;margin-bottom:20px;cursor:pointer}</style>
+                </head><body>
+                <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট রিপোর্ট</button>
+                <h1>${viewTitle} · ${monthName} ${year}</h1>
+                <div class="summary"><div class="card">📈 মোট আয়<br><span style="color:#2ECC71;font-size:22px;">${formatBDT(totalIncome)}</span></div>
+                <div class="card">📉 মোট খরচ<br><span style="color:#FF6B6B;font-size:22px;">${formatBDT(totalExpense)}</span></div>
+                <div class="card">💰 নেট মুনাফা<br><span style="font-size:22px;">${formatBDT(netProfit)}</span></div></div>
+                <h3>📊 খরচের ক্যাটাগরি ভিত্তিক বিবরণ</h3><div style="background:#f1f5f9;padding:16px;border-radius:20px;margin-bottom:20px">${expenseRows || 'কোন খরচ নেই'}</div>
+                <h3>🚖 ট্রিপ লিস্ট</h3></table><thead><tr><th>গাড়ি</th><th>তারিখ</th><th>আয়</th><th>খরচ</th><th>লাভ</th><th>নোট</th></tr></thead><tbody>${tripRows || '<tr><td colspan="6">কোন ট্রিপ নেই</td></tr>'}</tbody></table>
+                <h3>🔧 মেরামত খরচ</h3><table><thead><tr><th>গাড়ি</th><th>তারিখ</th><th>ক্যাটাগরি</th><th>পরিমাণ</th><th>বিবরণ</th></tr></thead><tbody>${repairRows || '<tr><td colspan="5">কোন খরচ নেই</td></tr>'}</tbody></table>
+                <p style="text-align:center;margin-top:30px">জেনারেট: ${new Date().toLocaleString()}</p>
+                </body></html>
+            `);
+            win.document.close();
+        };
+
+        return (
+            <div style={{ maxWidth: 550, margin: "0 auto", padding: "20px 16px" }}>
+                {toast && (
+                    <div style={{ position: "fixed", top: 24, left: "50%", transform: "translateX(-50%)", background: toast.isError ? "#e74c3c" : "#2ECC71", color: "white", padding: "10px 22px", borderRadius: 60, zIndex: 1100, fontSize: 14, fontWeight: 500, boxShadow: "0 8px 20px rgba(0,0,0,0.2)" }}>
+                        {toast.msg}
+                    </div>
+                )}
+
+                <div className="glass-card" style={{ textAlign: "center", padding: "20px 16px", marginBottom: 24 }}>
+                    <h1 style={{ fontSize: 26, background: "linear-gradient(135deg, #F1C40F, #FFB347)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", fontWeight: 700 }}>⛟ ফ্লিট হিসাব</h1>
+                    <p style={{ fontSize: 12, marginTop: 6, opacity: 0.7 }}>গাড়ি ও ফ্লিট ভিউ · চার্ট সহ বিশ্লেষণ</p>
+                </div>
+
+                {/* গাড়ি সিলেক্টর + ফ্লিট */}
+                <div style={{ display: "flex", gap: 10, marginBottom: 24, flexWrap: "wrap" }}>
+                    <button onClick={() => setSelectedView(0)} className={`btn-modern ${selectedView === 0 ? 'btn-fleet' : ''}`} style={{ flex: 1, background: selectedView === 0 ? "linear-gradient(105deg, #8E44AD, #3498DB)" : "rgba(255,255,255,0.05)" }}>🚛 সব গাড়ি (ফ্লিট)</button>
+                    {CARS.map(car => (
+                        <button key={car.id} onClick={() => setSelectedView(car.id)} style={{
+                            flex: 1, padding: "10px 8px", borderRadius: 60, fontWeight: 600, fontSize: 14,
+                            background: selectedView === car.id ? car.gradient : "rgba(255,255,255,0.05)",
+                            border: selectedView === car.id ? "none" : "1px solid rgba(255,255,255,0.2)",
+                            color: selectedView === car.id ? "#0a0f1c" : "#f0f3fa",
+                            cursor: "pointer"
+                        }}>{car.icon} {car.name}</button>
+                    ))}
+                </div>
+
+                {/* মাস ও প্রিন্ট */}
+                <div style={{ display: "flex", gap: 12, marginBottom: 24, alignItems: "center" }}>
+                    <select value={month} onChange={e => setMonth(parseInt(e.target.value))} style={{ flex: 2, background: "rgba(10,18,30,0.7)", borderRadius: 40, padding: "12px 16px" }}>
+                        {MONTHS.map((m, idx) => <option key={idx} value={idx}>{m}</option>)}
+                    </select>
+                    <select value={year} onChange={e => setYear(parseInt(e.target.value))} style={{ flex: 1, background: "rgba(10,18,30,0.7)", borderRadius: 40, padding: "12px 12px" }}>
+                        {[year-1, year, year+1].map(y => <option key={y} value={y}>{y}</option>)}
+                    </select>
+                    <button onClick={printReport} className="btn-modern" style={{ padding: "12px 14px" }}>🖨️</button>
+                </div>
+
+                {/* KPI কার্ড */}
+                <div className="glass-card" style={{ padding: "20px 16px", marginBottom: 24, display: "flex", justifyContent: "space-between", textAlign: "center" }}>
+                    <div><div style={{ fontSize: 13, opacity: 0.7 }}>মোট আয়</div><div style={{ fontSize: 22, fontWeight: 700, color: "#2ECC71" }}>{formatBDT(totalIncome)}</div></div>
+                    <div><div style={{ fontSize: 13, opacity: 0.7 }}>মোট খরচ</div><div style={{ fontSize: 22, fontWeight: 700, color: "#FF6B6B" }}>{formatBDT(totalExpense)}</div></div>
+                    <div><div style={{ fontSize: 13, opacity: 0.7 }}>নিট লাভ</div><div style={{ fontSize: 22, fontWeight: 700, color: netProfit >= 0 ? "#F1C40F" : "#FF9F66" }}>{netProfit >= 0 ? "+" : ""}{formatBDT(netProfit)}</div></div>
+                </div>
+
+                {/* চার্ট সেকশন */}
+                <div className="glass-card" style={{ padding: "20px 16px", marginBottom: 24 }}>
+                    <h3 className="section-title" style={{ marginBottom: 12 }}>📊 আয় ও খরচের বিশ্লেষণ (চার্ট)</h3>
+                    {incomeChartData.length > 0 && (
+                        <CategoryChart title="💰 আয়ের বিবরণ" data={incomeChartData} total={totalIncome} type="income" />
+                    )}
+                    {expenseChartData.length > 0 ? (
+                        <CategoryChart title="💸 খরচের ক্যাটাগরি ভিত্তিক চার্ট" data={expenseChartData} total={totalExpense} type="expense" />
+                    ) : (
+                        <div style={{ textAlign: "center", padding: 20, opacity: 0.6 }}>কোনো খরচের ডাটা নেই</div>
+                    )}
+                </div>
+
+                {/* ক্যাটাগরি অনুযায়ী খরচ সারাংশ (টেক্সট) */}
+                <div className="glass-card" style={{ padding: "20px 16px", marginBottom: 24 }}>
+                    <h3 className="section-title" style={{ marginBottom: 12 }}>📋 ক্যাটাগরি ভিত্তিক খরচ (সংক্ষেপ)</h3>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                        {expenseChartData.map(cat => (
+                            <div key={cat.id} style={{ background: "rgba(255,255,255,0.05)", borderRadius: 28, padding: "8px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                                <span style={{ fontSize: 13 }}>{cat.icon} {cat.label}</span>
+                                <span style={{ fontWeight: 600, color: cat.color }}>{formatBDT(cat.amount)}</span>
+                            </div>
+                        ))}
+                        {expenseChartData.length === 0 && <div style={{ gridColumn: "1/-1", textAlign: "center", opacity: 0.6, padding: 8 }}>কোনো খরচ নেই</div>}
+                    </div>
+                </div>
+
+                {/* ট্রিপ সেকশন */}
+                <div className="glass-card" style={{ padding: "20px 16px", marginBottom: 24 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                        <h3 className="section-title" style={{ marginBottom: 0 }}>🚖 ট্রিপভিত্তিক আয়-খরচ</h3>
+                        <button onClick={openAddTrip} className="btn-primary btn-modern" style={{ padding: "8px 18px" }}>➕ নতুন ট্রিপ</button>
+                    </div>
+                    {filteredTrips.length === 0 ? (
+                        <div style={{ textAlign: "center", padding: 24, opacity: 0.6 }}>✨ এই মাসে কোনো ট্রিপ নেই</div>
+                    ) : (
+                        filteredTrips.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(trip => {
+                            const car = CARS.find(c => c.id === trip.carId);
+                            const tripExpense = Object.values(trip.expenses).reduce((s,v)=>s+(Number(v)||0),0);
+                            const profit = trip.income - tripExpense;
+                            return (
+                                <div key={trip.id} className="trip-item animate-in" style={{ background: "rgba(255,255,255,0.03)", borderRadius: 28, padding: 16, marginBottom: 14 }}>
+                                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                                        <div><span style={{ fontWeight: 700 }}>{car ? car.icon : ''} {car ? car.name : ''} · {new Date(trip.date).toLocaleDateString("bn-BD")}</span>{trip.note && <span className="badge" style={{ marginLeft: 10 }}>{trip.note}</span>}</div>
+                                        <div><button onClick={() => editTrip(trip)} style={{ background: "none", border: "none", color: "#F1C40F", fontSize: 18, marginRight: 10, cursor: "pointer" }}>✏️</button><button onClick={() => deleteTrip(trip.id)} style={{ background: "none", border: "none", color: "#FF8A7A", fontSize: 18, cursor: "pointer" }}>🗑️</button></div>
+                                    </div>
+                                    <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12, fontSize: 14 }}>
+                                        <span>💰 আয়: <span style={{ color: "#2ECC71", fontWeight: 600 }}>{formatBDT(trip.income)}</span></span>
+                                        <span>💸 খরচ: <span style={{ color: "#FF6B6B", fontWeight: 600 }}>{formatBDT(tripExpense)}</span></span>
+                                        <span>📈 লাভ: <span style={{ color: profit >= 0 ? "#F1C40F" : "#FF9F66", fontWeight: 600 }}>{profit >= 0 ? "+" : ""}{formatBDT(profit)}</span></span>
+                                    </div>
+                                    <div style={{ display: "flex", flexWrap: "wrap", gap: 8, borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: 10 }}>
+                                        {TRIP_EXPENSE_CATS.map(cat => {
+                                            const amt = trip.expenses[cat.id];
+                                            if (!amt || amt == 0) return null;
+                                            return <span key={cat.id} style={{ background: `${cat.color}20`, borderRadius: 40, padding: "4px 12px", fontSize: 12, color: cat.color }}>{cat.icon} {formatBDT(amt)}</span>;
+                                        })}
+                                    </div>
+                                </div>
+                            );
+                        })
+                    )}
+                </div>
+
+                {/* মেরামত সেকশন */}
+                <div className="glass-card" style={{ padding: "20px 16px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+                        <h3 className="section-title" style={{ marginBottom: 0 }}>🔧 গাড়ির মেরামত ও অন্যান্য খরচ</h3>
+                        <button onClick={openAddRepair} className="btn-primary btn-modern" style={{ padding: "8px 18px" }}>➕ নতুন খরচ</button>
+                    </div>
+                    {filteredRepairs.length === 0 ? (
+                        <div style={{ textAlign: "center", padding: 24, opacity: 0.6 }}>✨ কোনো মেরামত খরচ নেই</div>
+                    ) : (
+                        filteredRepairs.sort((a,b)=>new Date(b.date)-new Date(a.date)).map(rep => {
+                            const car = CARS.find(c => c.id === rep.carId);
+                            const cat = REPAIR_CATS.find(c => c.id === rep.category) || { label: rep.category, icon: "🔧", color: "#aaa" };
+                            return (
+                                <div key={rep.id} className="repair-item animate-in" style={{ background: "rgba(255,255,255,0.03)", borderRadius: 28, padding: 16, marginBottom: 14 }}>
+                                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                                        <div><span style={{ fontWeight: 700 }}>{car ? car.icon : ''} {car ? car.name : ''} · {new Date(rep.date).toLocaleDateString("bn-BD")}</span><span className="badge" style={{ marginLeft: 10, background: `${cat.color}30`, color: cat.color }}>{cat.icon} {cat.label}</span></div>
+                                        <div><button onClick={() => editRepair(rep)} style={{ background: "none", border: "none", color: "#F1C40F", fontSize: 18, marginRight: 10, cursor: "pointer" }}>✏️</button><button onClick={() => deleteRepair(rep.id)} style={{ background: "none", border: "none", color: "#FF8A7A", fontSize: 18, cursor: "pointer" }}>🗑️</button></div>
+                                    </div>
+                                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                                        <span style={{ fontSize: 20, fontWeight: 700, color: cat.color }}>{formatBDT(rep.amount)}</span>
+                                        {rep.note && <span className="badge" style={{ fontSize: 12 }}>{rep.note}</span>}
+                                    </div>
+                                </div>
+                            );
+                        })
+                    )}
+                </div>
+
+                {/* মডাল (ট্রিপ) */}
+                {showTripModal && (
+                    <Modal onClose={() => setShowTripModal(false)}>
+                        <h2 style={{ background: "linear-gradient(105deg, #F1C40F, #E67E22)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", marginBottom: 20 }}>{editingTrip ? "✏️ ট্রিপ সম্পাদনা" : "➕ নতুন ট্রিপ এন্ট্রি"}</h2>
+                        <label>🚗 গাড়ি</label>
+                        <div style={{ display: "flex", gap: 12, marginBottom: 18 }}>
+                            {CARS.map(car => (
+                                <button key={car.id} onClick={() => setTripForm({...tripForm, carId: car.id})} style={{
+                                    flex:1, padding: 10, borderRadius: 50, fontWeight: 600,
+                                    background: tripForm.carId === car.id ? car.gradient : "rgba(255,255,255,0.05)",
+                                    border: "1px solid rgba(255,255,255,0.2)", color: tripForm.carId === car.id ? "#0a0f1c" : "white", cursor: "pointer"
+                                }}>{car.icon} {car.name}</button>
+                            ))}
+                        </div>
+                        <label>📅 তারিখ</label>
+                        <input type="date" value={tripForm.date} onChange={e => setTripForm({...tripForm, date: e.target.value})} style={{ marginBottom: 12 }} />
+                        <label>💰 আয় (টাকা)</label>
+                        <input type="number" value={tripForm.income} onChange={e => setTripForm({...tripForm, income: e.target.value})} placeholder="ট্রিপের আয়" style={{ marginBottom: 12 }} />
+                        <label>📝 নোট</label>
+                        <input value={tripForm.note} onChange={e => setTripForm({...tripForm, note: e.target.value})} placeholder="যেমন: ঢাকা-চট্টগ্রাম" style={{ marginBottom: 12 }} />
+                        <label>💸 এই ট্রিপের খরচ (যাত্রাসংক্রান্ত)</label>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 8 }}>
+                            {TRIP_EXPENSE_CATS.map(cat => (
+                                <div key={cat.id}>
+                                    <span style={{ fontSize: 12, color: cat.color }}>{cat.icon} {cat.label}</span>
+                                    <input type="number" value={tripForm.expenses[cat.id] || ""} onChange={e => setTripForm({...tripForm, expenses: {...tripForm.expenses, [cat.id]: e.target.value}})} placeholder="০" style={{ marginTop: 4 }} />
+                                </div>
+                            ))}
+                        </div>
+                        <div style={{ display: "flex", gap: 14, marginTop: 20 }}>
+                            <button onClick={() => setShowTripModal(false)} className="btn-modern" style={{ flex: 1 }}>বাতিল</button>
+                            <button onClick={handleTripSave} className="btn-primary btn-modern" style={{ flex: 2 }}>{editingTrip ? "আপডেট" : "সংরক্ষণ"}</button>
+                        </div>
+                    </Modal>
+                )}
+
+                {/* মডাল (মেরামত) */}
+                {showRepairModal && (
+                    <Modal onClose={() => setShowRepairModal(false)}>
+                        <h2 style={{ background: "linear-gradient(105deg, #F1C40F, #E67E22)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", marginBottom: 20 }}>{editingRepair ? "✏️ মেরামত সম্পাদনা" : "🔧 নতুন মেরামত খরচ"}</h2>
+                        <label>🚗 গাড়ি</label>
+                        <div style={{ display: "flex", gap: 12, marginBottom: 18 }}>
+                            {CARS.map(car => (
+                                <button key={car.id} onClick={() => setRepairForm({...repairForm, carId: car.id})} style={{
+                                    flex:1, padding: 10, borderRadius: 50, fontWeight: 600,
+                                    background: repairForm.carId === car.id ? car.gradient : "rgba(255,255,255,0.05)",
+                                    border: "1px solid rgba(255,255,255,0.2)", color: repairForm.carId === car.id ? "#0a0f1c" : "white", cursor: "pointer"
+                                }}>{car.icon} {car.name}</button>
+                            ))}
+                        </div>
+                        <label>📅 তারিখ</label>
+                        <input type="date" value={repairForm.date} onChange={e => setRepairForm({...repairForm, date: e.target.value})} style={{ marginBottom: 12 }} />
+                        <label>🔧 খরচের ধরন</label>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 12 }}>
+                            {REPAIR_CATS.map(cat => (
+                                <button key={cat.id} onClick={() => setRepairForm({...repairForm, category: cat.id})} style={{
+                                    padding: "10px", borderRadius: 40, background: repairForm.category === cat.id ? cat.color : "rgba(255,255,255,0.08)",
+                                    border: "1px solid rgba(255,255,255,0.2)", color: "white", cursor: "pointer", fontSize: 13
+                                }}>{cat.icon} {cat.label}</button>
+                            ))}
+                        </div>
+                        <label>💰 পরিমাণ (টাকা)</label>
+                        <input type="number" value={repairForm.amount} onChange={e => setRepairForm({...repairForm, amount: e.target.value})} placeholder="খরচের পরিমাণ" style={{ marginBottom: 12 }} />
+                        <label>📝 বিবরণ (ঐচ্ছিক)</label>
+                        <input value={repairForm.note} onChange={e => setRepairForm({...repairForm, note: e.target.value})} placeholder="যেমন: হাইড্রোলিক পাম্প পরিবর্তন" style={{ marginBottom: 12 }} />
+                        <div style={{ display: "flex", gap: 14, marginTop: 20 }}>
+                            <button onClick={() => setShowRepairModal(false)} className="btn-modern" style={{ flex: 1 }}>বাতিল</button>
+                            <button onClick={handleRepairSave} className="btn-primary btn-modern" style={{ flex: 2 }}>{editingRepair ? "আপডেট" : "সংরক্ষণ"}</button>
+                        </div>
+                    </Modal>
+                )}
+            </div>
+        );
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html></pre>
+        </body>
+    </html>
